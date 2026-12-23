@@ -4,7 +4,7 @@ This file provides guidance to AI coding agents (Claude Code, GitHub Copilot, an
 
 ## What this repository is
 
-A single file, `deployfns`: shell functions for deployment scripts, originally from mySociety (UK Citizens Online Democracy, 2004). It is consumed as a git submodule of [`openaustralia/openaustralia`](https://github.com/openaustralia/openaustralia), the umbrella repository for OpenAustralia.org.au, and sourced by deploy scripts there.
+A single file, `deployfns`: shell functions for deployment scripts, originally from mySociety (UK Citizens Online Democracy, 2004). It is a git submodule of [`openaustralia/openaustralia`](https://github.com/openaustralia/openaustralia), the umbrella repository for OpenAustralia.org.au. `twfy`'s cron scripts (`twfy/scripts/`) source it by relative path (`../../shlib/deployfns`), for example for `read_conf`, so a change here can break cron jobs.
 
 Changes here are rare and there is no build step, CI or test suite. Issues for the wider project are tracked on the umbrella repository. After merging a change here, the umbrella repository's submodule pointer needs bumping before OpenAustralia.org.au picks it up.
 
@@ -36,4 +36,4 @@ See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context: one `CONTEXT.md` and one `docs/adr/` at the root, both created lazily. See `docs/agents/domain.md`.
+Single-context: one `GLOSSARY.md` and one `docs/adr/` at the root, both created lazily. See `docs/agents/domain.md`.
